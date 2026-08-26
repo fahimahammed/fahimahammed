@@ -10,26 +10,27 @@ fahim@github:~$ whoami
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ Fahim Ahammed Firoz                                                         │
-│ Web Developer L2 @ Programming Hero                                         │
-│ Full-Stack Engineer | Backend Engineer | Technical Mentor                   │
-│ System Design Enthusiast | DevOps Enthusiast | Lifelong Learner             │
+│ Fahim Ahammed Firoz                                                          │
+│ Web Developer L2 @ Programming Hero                                          │
+│ Full-Stack Engineer | Backend Engineer | Technical Mentor                    │
+│ System Design Enthusiast | DevOps Enthusiast | Lifelong Learner              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ```bash
 fahim@github:~$ cat about.txt
 ```
-
+```text
 I am a full-stack developer with 4+ years of professional development experience, focused on building production-ready web systems with strong backend foundations. I enjoy designing APIs, modeling databases, improving architecture, automating delivery, and making developer workflows easier to reason about.
 
 My work sits close to the intersection of backend engineering, full-stack product development, infrastructure, and technical mentoring. I care about systems that are clear, scalable, maintainable, and useful to the people who build and operate them.
+```
 
 ```bash
 fahim@github:~$ cat current-status.txt
 ```
 
-```text
+```bash
 status       active
 role         Web Developer L2 @ Programming Hero
 experience   4+ years
@@ -38,20 +39,10 @@ interests    backend systems, APIs, databases, architecture, DevOps, AI apps
 ```
 
 ```bash
-fahim@github:~$ npx hello-fahim
-```
-
-```text
-> Booting Fahim's developer profile...
-> Loading backend architecture, full-stack systems, mentoring, and tooling...
-> Ready. Explore the profile below.
-```
-
-```bash
 fahim@github:~$ focus --current
 ```
 
-```text
+```bash
 ├── Backend Architecture
 ├── API Design
 ├── System Design
@@ -103,11 +94,11 @@ fahim@github:~$ skills --list
   </tr>
 </table>
 
-<p align="center">
+<!-- <p align="center">
   <a href="https://www.fahimahammed.me/">
     <img src="https://skillicons.dev/icons?i=js,ts,python,html,css,react,nextjs,tailwind,nodejs,express,prisma,graphql,postgres,mongodb,redis,docker,aws,nginx,linux,jenkins,git,github,postman,vscode" alt="Technology stack icons" />
   </a>
-</p>
+</p> -->
 
 ```bash
 fahim@github:~$ experience
@@ -116,7 +107,7 @@ fahim@github:~$ experience
 ```text
 ┌─ Programming Hero
 │  role      Web Developer L2
-│  timeline  2025 - Present
+│  timeline  2022 - Present
 │  scope     Web development, full-stack engineering, technical mentoring
 └─ note      Also works as a technical mentor and educator
 ```
