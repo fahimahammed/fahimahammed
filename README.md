@@ -1,157 +1,247 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg" />
   <source media="(prefers-color-scheme: light)" srcset="light_mode.svg" />
-  <img alt="fahimahammed's GitHub profile" src="dark_mode.svg" width="100%" />
+  <img
+    alt="fahimahammed's GitHub profile"
+    src="dark_mode.svg"
+    width="100%"
+  />
 </picture>
 
-```bash
+```text
+fahim@github:~$ ssh fahim@github
+Pseudo-terminal allocated for GitHub profile preview.
+This is a fictional shell session rendered from README.md.
+
+Last profile sync: Wed Aug 26 23:02:41 2026 from github.com
+
 fahim@github:~$ whoami
+fahim
+
+fahim@github:~$ hostname
+github-profile
+
+fahim@github:~$ pwd
+/home/fahim
 ```
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Fahim Ahammed Firoz                                                          │
-│ Web Developer L2 @ Programming Hero                                          │
-│ Full-Stack Engineer | Backend Engineer | Technical Mentor                    │
-│ System Design Enthusiast | DevOps Enthusiast | Lifelong Learner              │
-└──────────────────────────────────────────────────────────────────────────────┘
+fahim@github:~$ neofetch
+
+        ███████╗ █████╗ ██╗  ██╗██╗███╗   ███╗
+        ██╔════╝██╔══██╗██║  ██║██║████╗ ████║
+        █████╗  ███████║███████║██║██╔████╔██║
+        ██╔══╝  ██╔══██║██╔══██║██║██║╚██╔╝██║
+        ██║     ██║  ██║██║  ██║██║██║ ╚═╝ ██║
+        ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝     ╚═╝
+
+fahim@github
+────────────────────────────────────────
+Name         Fahim Ahammed Firoz
+OS           GitHub Profile README
+Shell        TypeScript / Node.js
+Role         Web Developer L2
+Company      Programming Hero
+Experience   4+ years
+Focus        Backend / Systems / APIs
+Mode         Building, mentoring, learning
 ```
 
-```bash
+```text
+fahim@github:~$ ls -la
+
+total 48
+drwxr-xr-x  10 fahim  developers   320 Aug 26 23:02 .
+drwxr-xr-x   3 root   root          96 Aug 26 20:00 ..
+-rw-r--r--   1 fahim  developers  2.4K Aug 26 22:41 about.txt
+-rw-r--r--   1 fahim  developers  1.2K Aug 26 22:42 status.json
+drwxr-xr-x   7 fahim  developers   224 Aug 26 22:43 skills
+-rw-r--r--   1 fahim  developers  1.8K Aug 26 22:44 experience.log
+drwxr-xr-x   5 fahim  developers   160 Aug 26 22:45 projects
+-rw-r--r--   1 fahim  developers  1.1K Aug 26 22:46 philosophy.md
+-rw-r--r--   1 fahim  developers   720 Aug 26 22:47 contact.txt
+```
+
+```text
 fahim@github:~$ cat about.txt
-```
-```text
-I am a full-stack developer with 4+ years of professional development experience, focused on building production-ready web systems with strong backend foundations. I enjoy designing APIs, modeling databases, improving architecture, automating delivery, and making developer workflows easier to reason about.
 
-My work sits close to the intersection of backend engineering, full-stack product development, infrastructure, and technical mentoring. I care about systems that are clear, scalable, maintainable, and useful to the people who build and operate them.
-```
+I build full-stack web systems with a backend-first mindset.
 
-```bash
-fahim@github:~$ cat current-status.txt
-```
+Over 4+ years of professional development, I have spent most of my time around
+APIs, databases, application architecture, and the engineering work required to
+make products reliable beyond the happy path.
 
-```bash
-status       active
-role         Web Developer L2 @ Programming Hero
-experience   4+ years
-mode         building, mentoring, learning
-interests    backend systems, APIs, databases, architecture, DevOps, AI apps
-```
+I enjoy designing backend systems, modeling data clearly, building scalable APIs,
+working across React/Next.js frontends, improving developer experience, and
+connecting infrastructure decisions with real product needs.
 
-```bash
-fahim@github:~$ focus --current
-```
-
-```bash
-├── Backend Architecture
-├── API Design
-├── System Design
-├── Database Design
-├── Scalable Architecture
-├── Distributed Systems
-├── Performance
-├── Security
-├── DevOps
-├── Developer Tooling
-├── AI-Powered Applications
-└── Technical Mentoring
-```
-
-```bash
-fahim@github:~$ skills --list
-```
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Languages</strong><br/><br/>
-      <code>JavaScript</code> <code>TypeScript</code> <code>Python</code> <code>HTML</code> <code>CSS</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Frontend</strong><br/><br/>
-      <code>React</code> <code>Next.js</code> <code>Tailwind CSS</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Backend</strong><br/><br/>
-      <code>Node.js</code> <code>Express.js</code> <code>Prisma</code> <code>GraphQL</code> <code>REST APIs</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Databases</strong><br/><br/>
-      <code>PostgreSQL</code> <code>MongoDB</code> <code>Redis</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>DevOps / Infrastructure</strong><br/><br/>
-      <code>Docker</code> <code>AWS</code> <code>Nginx</code> <code>Linux</code> <code>Jenkins</code> <code>GitHub</code>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Developer Tools</strong><br/><br/>
-      <code>Git</code> <code>GitHub</code> <code>Postman</code> <code>VS Code</code>
-    </td>
-  </tr>
-</table>
-
-<!-- <p align="center">
-  <a href="https://www.fahimahammed.me/">
-    <img src="https://skillicons.dev/icons?i=js,ts,python,html,css,react,nextjs,tailwind,nodejs,express,prisma,graphql,postgres,mongodb,redis,docker,aws,nginx,linux,jenkins,git,github,postman,vscode" alt="Technology stack icons" />
-  </a>
-</p> -->
-
-```bash
-fahim@github:~$ experience
+I also work as a technical mentor and educator, so I care about explaining tradeoffs
+clearly, helping developers grow, and turning engineering ideas into practical
+systems people can understand, maintain, and extend.
 ```
 
 ```text
-┌─ Programming Hero
-│  role      Web Developer L2
-│  timeline  2022 - Present
-│  scope     Web development, full-stack engineering, technical mentoring
-└─ note      Also works as a technical mentor and educator
+fahim@github:~$ cat status.json
 ```
 
-```bash
-fahim@github:~$ architecture --principles
+```json
+{
+  "name": "Fahim Ahammed Firoz",
+  "username": "fahimahammed",
+  "role": "Web Developer L2",
+  "company": "Programming Hero",
+  "experience": "4+ years",
+  "status": "building",
+  "mentoring": true,
+  "learning": true,
+  "identity": [
+    "Full-Stack Engineer",
+    "Backend Engineer",
+    "System Design Enthusiast",
+    "DevOps Enthusiast",
+    "Technical Mentor",
+    "Lifelong Learner"
+  ],
+  "focus": [
+    "backend systems",
+    "full-stack web development",
+    "system design",
+    "scalable architecture",
+    "API design",
+    "database architecture",
+    "DevOps",
+    "developer tooling",
+    "AI-powered applications",
+    "technical mentoring"
+  ]
+}
 ```
 
 ```text
-├── Design APIs around real product and developer needs
-├── Keep data models explicit, durable, and easy to query
-├── Prefer simple architecture until scale requires more moving parts
-├── Automate repetitive delivery and operational work
-├── Build systems that are observable, secure, and maintainable
-└── Mentor with context, clarity, and practical engineering tradeoffs
+fahim@github:~$ tree -L 2 skills/
+
+skills/
+├── languages/
+│   ├── javascript
+│   ├── typescript
+│   ├── python
+│   ├── html
+│   └── css
+├── frontend/
+│   ├── react
+│   ├── nextjs
+│   └── tailwindcss
+├── backend/
+│   ├── nodejs
+│   ├── expressjs
+│   ├── prisma
+│   ├── graphql
+│   └── rest-apis
+├── databases/
+│   ├── postgresql
+│   ├── mongodb
+│   └── redis
+├── infrastructure/
+│   ├── docker
+│   ├── aws
+│   ├── nginx
+│   ├── linux
+│   └── jenkins
+└── tooling/
+    ├── git
+    ├── github
+    ├── postman
+    └── vscode
 ```
 
-```bash
-fahim@github:~$ projects
+<details>
+  <summary><code>fahim@github:~$ xdg-open skills.svg</code></summary>
+  <br/>
+  <p align="center">
+    <a href="https://www.fahimahammed.me/">
+      <img src="https://skillicons.dev/icons?i=js,ts,python,html,css,react,nextjs,tailwind,nodejs,express,prisma,graphql,postgres,mongodb,redis,docker,aws,nginx,linux,jenkins,git,github,postman,vscode" alt="Technology stack icons" />
+    </a>
+  </p>
+</details>
+
+```text
+fahim@github:~$ git log --oneline --decorate --all -- experience.log
+
+profile history representation, not repository commits
+
+a91f3c2 (HEAD -> career) Web Developer L2 @ Programming Hero
+7d2a9b1 technical mentoring and engineering education
+4e18c7a full-stack web development with React, Next.js, and Node.js
+b2c91f4 backend engineering, APIs, databases, and production systems
+```
+
+```text
+fahim@github:~$ cat experience.log
+
+[current] Programming Hero
+role      Web Developer L2
+scope     web development, full-stack engineering, technical mentoring
+notes     works closely with learners and engineering concepts as a mentor/educator
+```
+
+```text
+fahim@github:~$ git status --profile
+
+On branch career
+Profile state: active
+
+Current worktree focus:
+  modified: backend-architecture
+  modified: system-design
+  modified: developer-experience
+
+Queued experiments:
+  ai-powered-applications/
+  devops-automation/
+
+nothing here represents actual repository files; this is profile metadata.
+```
+
+```text
+fahim@github:~$ cat architecture.md
+
+├── Design APIs around product needs and developer experience.
+├── Keep data models explicit, durable, and easy to query.
+├── Prefer simple architecture until scale justifies more moving parts.
+├── Automate repetitive delivery and operational work.
+├── Build systems that are observable, secure, and maintainable.
+└── Mentor through context, clarity, and practical tradeoffs.
+```
+
+```text
+fahim@github:~$ ls -lah projects/
+
+total 20
+drwxr-xr-x  5 fahim  developers  160 Aug 26 22:45 .
+drwxr-xr-x 10 fahim  developers  320 Aug 26 23:02 ..
+drwxr-xr-x  2 fahim  developers   64 Aug 26 22:45 profile-cli
+drwxr-xr-x  2 fahim  developers   64 Aug 26 22:45 github-repositories
+drwxr-xr-x  2 fahim  developers   64 Aug 26 22:45 portfolio
 ```
 
 <details open>
-  <summary><strong>Public project index</strong></summary>
+  <summary><code>fahim@github:~$ cat projects/index.txt</code></summary>
   <br/>
-  <table>
-    <tr>
-      <td width="34%"><strong>Profile CLI</strong></td>
-      <td width="43%">Interactive developer introduction available from the terminal.</td>
-      <td width="23%"><code>npx hello-fahim</code></td>
-    </tr>
-    <tr>
-      <td><strong>GitHub repositories</strong></td>
-      <td>Public work across full-stack development, backend systems, tooling, and experiments.</td>
-      <td><a href="https://github.com/fahimahammed?tab=repositories">Browse repos</a></td>
-    </tr>
-    <tr>
-      <td><strong>Portfolio</strong></td>
-      <td>Selected work, profile details, and professional presence.</td>
-      <td><a href="https://www.fahimahammed.me/">Visit website</a></td>
-    </tr>
-  </table>
+  <pre>profile-cli
+  description  interactive developer introduction available from the terminal
+  command      npx hello-fahim
+  stack        Node.js / CLI
+
+github-repositories
+  description  public work across full-stack development, backend systems, tooling, and experiments
+  browse       <a href="https://github.com/fahimahammed?tab=repositories">https://github.com/fahimahammed?tab=repositories</a>
+
+portfolio
+  description  selected work, profile details, and professional presence
+  demo         <a href="https://www.fahimahammed.me/">https://www.fahimahammed.me/</a></pre>
 </details>
 
-```bash
+```text
 fahim@github:~$ github --stats
 ```
 
@@ -164,15 +254,43 @@ fahim@github:~$ github --stats
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=fahimahammed&theme=github_dark" alt="Fahim's repository language statistics" width="49%" />
 </p>
 
-```bash
-fahim@github:~$ contact --list
+```text
+fahim@github:~$ cat philosophy.md
+
+01. Keep systems simple until the constraints prove they need more complexity.
+02. Design APIs for the developers who will read, debug, and depend on them.
+03. Treat database design as part of architecture, not an implementation detail.
+04. Automate the work that slows teams down or introduces avoidable mistakes.
+05. Prefer observability and clear feedback loops over assumptions.
+06. Optimize for maintainability before cleverness.
+07. Teach what I learn, because explaining systems makes the systems better.
 ```
 
 ```text
-├── website   https://www.fahimahammed.me/
-├── linkedin  https://www.linkedin.com/in/fahimahammedfiroz/
-└── email     fahimfiroz.ph@gmail.com
+fahim@github:~$ npx hello-fahim
+
+┌──────────────────────────────────────────────────────┐
+│                                                      │
+│  Hello, I am Fahim Ahammed Firoz                     │
+│                                                      │
+│  Web Developer L2 @ Programming Hero                 │
+│  Full-Stack Engineer                                 │
+│  Backend & System Design Enthusiast                  │
+│  Technical Mentor                                    │
+│                                                      │
+│  TypeScript • Node.js • React • PostgreSQL           │
+│                                                      │
+└──────────────────────────────────────────────────────┘
 ```
+
+```text
+fahim@github:~$ cat contact.txt
+```
+
+<pre>website   -> <a href="https://www.fahimahammed.me/">https://www.fahimahammed.me/</a>
+linkedin  -> <a href="https://www.linkedin.com/in/fahimahammedfiroz/">https://www.linkedin.com/in/fahimahammedfiroz/</a>
+email     -> <a href="mailto:fahimfiroz.ph@gmail.com">fahimfiroz.ph@gmail.com</a>
+github    -> <a href="https://github.com/fahimahammed">https://github.com/fahimahammed</a></pre>
 
 <p align="center">
   <a href="https://www.fahimahammed.me/"><img src="https://img.shields.io/badge/Website-0D1117?style=for-the-badge&logo=globe&logoColor=58A6FF" alt="Website" /></a>
@@ -180,10 +298,10 @@ fahim@github:~$ contact --list
   <a href="mailto:fahimfiroz.ph@gmail.com"><img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&logo=gmail&logoColor=58A6FF" alt="Email" /></a>
 </p>
 
-```bash
-fahim@github:~$ exit
-```
-
 ```text
-session closed. thanks for visiting.
+fahim@github:~$ exit
+logout
+connection closed.
+
+Thanks for visiting.
 ```
