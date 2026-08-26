@@ -1,85 +1,198 @@
-<div align="center">
-  <!-- <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=220&section=header&text=Fahim%20Ahammed%20Firoz&fontSize=60&fontAlignY=35&desc=Web Developer | Mentor | Lifelong Learner&descAlignY=55&descAlign=62&animation=twinkling" width="100%" /> -->
-  
-  <!-- <a href="https://www.fahimahammed.me/">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=2596BE&center=true&vCenter=true&width=500&lines=Web+Developer+L2+@+Programming+Hero;Full-Stack+Engineer;Tech+Mentor+%26+Enthusiast;System+Architecture+Geek" alt="Typing SVG" />
-  </a> -->
-  <h1>Fahim Ahammed Firoz</h1>
-  <h3>Web Developer | Mentor | Tech Enthusiast</h3>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg" />
+  <img alt="fahimahammed's GitHub profile" src="dark_mode.svg" width="100%" />
+</picture>
 
-<h3 align="center"><i>"Coding isn't just logic - it's an art of connecting systems, people, and ideas."</i></h3>
-
-<div align="center">
-  <a href="https://www.fahimahammed.me/" target="_blank"><img src="https://img.shields.io/badge/Website-2596BE?style=for-the-badge&logo=globe&logoColor=white" alt="Website"/></a>
-  <a href="https://www.linkedin.com/in/fahimahammedfiroz/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <!-- <a href="https://twitter.com/fahimahammedfi1" target="_blank"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter"/></a> -->
-  <a href="mailto:fahimfiroz.ph@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-</div>
-
-<br/>
-
-<div align="center">
-
-**Just open your terminal and type:**
 ```bash
-  npx hello-fahim
+fahim@github:~$ whoami
 ```
 
-</div>
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Fahim Ahammed Firoz                                                         │
+│ Web Developer L2 @ Programming Hero                                         │
+│ Full-Stack Engineer | Backend Engineer | Technical Mentor                   │
+│ System Design Enthusiast | DevOps Enthusiast | Lifelong Learner             │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 
----
+```bash
+fahim@github:~$ cat about.txt
+```
 
-<table align="center" width="100%">
+I am a full-stack developer with 4+ years of professional development experience, focused on building production-ready web systems with strong backend foundations. I enjoy designing APIs, modeling databases, improving architecture, automating delivery, and making developer workflows easier to reason about.
+
+My work sits close to the intersection of backend engineering, full-stack product development, infrastructure, and technical mentoring. I care about systems that are clear, scalable, maintainable, and useful to the people who build and operate them.
+
+```bash
+fahim@github:~$ cat current-status.txt
+```
+
+```text
+status       active
+role         Web Developer L2 @ Programming Hero
+experience   4+ years
+mode         building, mentoring, learning
+interests    backend systems, APIs, databases, architecture, DevOps, AI apps
+```
+
+```bash
+fahim@github:~$ npx hello-fahim
+```
+
+```text
+> Booting Fahim's developer profile...
+> Loading backend architecture, full-stack systems, mentoring, and tooling...
+> Ready. Explore the profile below.
+```
+
+```bash
+fahim@github:~$ focus --current
+```
+
+```text
+├── Backend Architecture
+├── API Design
+├── System Design
+├── Database Design
+├── Scalable Architecture
+├── Distributed Systems
+├── Performance
+├── Security
+├── DevOps
+├── Developer Tooling
+├── AI-Powered Applications
+└── Technical Mentoring
+```
+
+```bash
+fahim@github:~$ skills --list
+```
+
+<table>
   <tr>
     <td width="50%" valign="top">
-      <h3>👨‍💻 About Me</h3>
-      <p>Passionate Full-Stack Developer with 4+ years of experience transforming ideas into scalable, high-performance digital products. I specialize in backend systems, modern web architectures, and mentoring aspiring engineers.</p>
+      <strong>Languages</strong><br/><br/>
+      <code>JavaScript</code> <code>TypeScript</code> <code>Python</code> <code>HTML</code> <code>CSS</code>
     </td>
     <td width="50%" valign="top">
-      <h3>🎯 Core Focus</h3>
-      <p>🔹 <b>Full-Stack:</b> End-to-end app development.<br/>
-      🔹 <b>System Design:</b> Reliable & secure backends.<br/>
-      🔹 <b>Mentorship:</b> Guiding the next tech generation.<br/>
-      🔹 <b>DevOps:</b> CI/CD, AWS, and Cloud integrations.</p>
+      <strong>Frontend</strong><br/><br/>
+      <code>React</code> <code>Next.js</code> <code>Tailwind CSS</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Backend</strong><br/><br/>
+      <code>Node.js</code> <code>Express.js</code> <code>Prisma</code> <code>GraphQL</code> <code>REST APIs</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Databases</strong><br/><br/>
+      <code>PostgreSQL</code> <code>MongoDB</code> <code>Redis</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>DevOps / Infrastructure</strong><br/><br/>
+      <code>Docker</code> <code>AWS</code> <code>Nginx</code> <code>Linux</code> <code>Jenkins</code> <code>GitHub</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Developer Tools</strong><br/><br/>
+      <code>Git</code> <code>GitHub</code> <code>Postman</code> <code>VS Code</code>
     </td>
   </tr>
 </table>
 
----
-
-<h3 align="center">🛠️ Technical Arsenal</h3>
-
-<div align="center">
-  <p><b>Languages & Frontend</b></p>
+<p align="center">
   <a href="https://www.fahimahammed.me/">
-    <img src="https://skillicons.dev/icons?i=js,ts,react,nextjs,html,css,tailwind" />
+    <img src="https://skillicons.dev/icons?i=js,ts,python,html,css,react,nextjs,tailwind,nodejs,express,prisma,graphql,postgres,mongodb,redis,docker,aws,nginx,linux,jenkins,git,github,postman,vscode" alt="Technology stack icons" />
   </a>
-  
-  <br/><br/>
-  <p><b>Backend & Databases</b></p>
-  <a href="https://www.fahimahammed.me/">
-    <img src="https://skillicons.dev/icons?i=nodejs,express,prisma,mongodb,postgres,redis,graphql,python" />
-  </a>
+</p>
 
-  <br/><br/>
-  <p><b>DevOps & Tools</b></p>
-  <a href="https://www.fahimahammed.me/">
-    <img src="https://skillicons.dev/icons?i=aws,docker,jenkins,git,github,postman,vscode,nginx,linux" />
-  </a>
-</div>
+```bash
+fahim@github:~$ experience
+```
 
----
+```text
+┌─ Programming Hero
+│  role      Web Developer L2
+│  timeline  2025 - Present
+│  scope     Web development, full-stack engineering, technical mentoring
+└─ note      Also works as a technical mentor and educator
+```
 
-<h3 align="center">📊 GitHub Analytics</h3>
+```bash
+fahim@github:~$ architecture --principles
+```
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=fahimahammed&show_icons=true&hide_border=true&theme=react&bg_color=1F222E&title_color=2596BE&icon_color=2596BE" alt="GitHub Stats" width="48%" />
-  <!-- <img src="https://github-readme-streak-stats.herokuapp.com/?user=fahimahammed&hide_border=true&theme=react&background=1F222E&ring=2596BE&fire=2596BE&currStreakNum=ffffff" alt="GitHub Streak" width="48%" /> -->
-</div>
+```text
+├── Design APIs around real product and developer needs
+├── Keep data models explicit, durable, and easy to query
+├── Prefer simple architecture until scale requires more moving parts
+├── Automate repetitive delivery and operational work
+├── Build systems that are observable, secure, and maintainable
+└── Mentor with context, clarity, and practical engineering tradeoffs
+```
 
-<br/>
+```bash
+fahim@github:~$ projects
+```
 
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=80&section=footer" width="100%" />
-</div>
+<details open>
+  <summary><strong>Public project index</strong></summary>
+  <br/>
+  <table>
+    <tr>
+      <td width="34%"><strong>Profile CLI</strong></td>
+      <td width="43%">Interactive developer introduction available from the terminal.</td>
+      <td width="23%"><code>npx hello-fahim</code></td>
+    </tr>
+    <tr>
+      <td><strong>GitHub repositories</strong></td>
+      <td>Public work across full-stack development, backend systems, tooling, and experiments.</td>
+      <td><a href="https://github.com/fahimahammed?tab=repositories">Browse repos</a></td>
+    </tr>
+    <tr>
+      <td><strong>Portfolio</strong></td>
+      <td>Selected work, profile details, and professional presence.</td>
+      <td><a href="https://www.fahimahammed.me/">Visit website</a></td>
+    </tr>
+  </table>
+</details>
+
+```bash
+fahim@github:~$ github --stats
+```
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=fahimahammed&theme=github_dark" alt="Fahim's GitHub contribution summary" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=fahimahammed&theme=github_dark" alt="Fahim's GitHub repository stats" width="49%" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=fahimahammed&theme=github_dark" alt="Fahim's repository language statistics" width="49%" />
+</p>
+
+```bash
+fahim@github:~$ contact --list
+```
+
+```text
+├── website   https://www.fahimahammed.me/
+├── linkedin  https://www.linkedin.com/in/fahimahammedfiroz/
+└── email     fahimfiroz.ph@gmail.com
+```
+
+<p align="center">
+  <a href="https://www.fahimahammed.me/"><img src="https://img.shields.io/badge/Website-0D1117?style=for-the-badge&logo=globe&logoColor=58A6FF" alt="Website" /></a>
+  <a href="https://www.linkedin.com/in/fahimahammedfiroz/"><img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=58A6FF" alt="LinkedIn" /></a>
+  <a href="mailto:fahimfiroz.ph@gmail.com"><img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&logo=gmail&logoColor=58A6FF" alt="Email" /></a>
+</p>
+
+```bash
+fahim@github:~$ exit
+```
+
+```text
+session closed. thanks for visiting.
+```
