@@ -67,7 +67,7 @@ status: Currently building, mentoring, and optimizing systems.
 
 ---
 
-### 📊 Real-Time GitHub Analytics
+### 📊 Real-Time GitHub Analytics 
 
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=fahimahammed&theme=github_dark" alt="Profile Summary Details" width="100%" />
@@ -85,5 +85,5 @@ status: Currently building, mentoring, and optimizing systems.
 ---
 
 <div align="center">
-  <sub>Designed with precision by <a href="https://github.com/fahimahammed">Fahim Ahammed Firoz</a> • Powered by GitHub</sub>
+  <sub>Designed with precision by <a href="https://github.com/fahimahammed">@fahimahammed</a> • Powered by GitHub</sub>
 </div>
