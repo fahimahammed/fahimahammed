@@ -76,9 +76,9 @@ status: Currently building, mentoring, and optimizing systems.
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=fahimahammed&theme=github_dark" alt="GitHub Repository Stats" width="49%" />
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=fahimahammed&theme=github_dark" alt="Most Committed Language" width="49%" />
 </p>
-<!-- <p align="center">
+<p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=fahimahammed&theme=tokyonight&hide_border=false&background=0d1117&border=30363d&stroke=58a6ff&ring=58a6ff&fire=bc8cff&currStreakLabel=7ee787&border_radius=8" alt="GitHub Streak" width="100%" />
-</p> -->
+</p>
 
 ---
 
