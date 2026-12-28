@@ -7,7 +7,10 @@
 
 ### I solve client problems with software.
 
-I'm a web developer at [Programming Hero](https://www.programming-hero.com/) and a forward deployed engineer (FDE). I work with clients to understand what they need, then design, build and ship it. I have 4+ years of experience, and I also mentor developers.
+I'm a forward deployed engineer (FDE) with 4+ years of experience. I work with clients to understand what they need, then design, build and ship it.
+
+- **Web Developer L2** at [Programming Hero](https://www.programming-hero.com/) and Codinism
+- **Senior Mentor** for Programming Hero's Next Level Web Development course
 
 I keep systems simple until scale justifies the complexity.
 
