@@ -41,6 +41,24 @@ I keep systems simple until scale justifies the complexity.
   <img src="assets/languages-light.svg" width="100%" alt="Bar chart of my top languages by number of commits" />
 </picture>
 
+## Leave a thread
+
+Pick a colour, press **Create** on the page that opens, and a tile with your username joins the rug. The pattern is made from your username, so nobody else has the same one.
+
+<p>
+  <a href="https://github.com/fahimahammed/fahimahammed/issues/new?title=weave%3A%20red&amp;body=Just%20press%20Create.%20Your%20tile%20will%20be%20woven%20in%20automatically."><img src="assets/dye-red.svg" height="40" alt="Weave a red tile" /></a>
+  <a href="https://github.com/fahimahammed/fahimahammed/issues/new?title=weave%3A%20blue&amp;body=Just%20press%20Create.%20Your%20tile%20will%20be%20woven%20in%20automatically."><img src="assets/dye-blue.svg" height="40" alt="Weave a blue tile" /></a>
+  <a href="https://github.com/fahimahammed/fahimahammed/issues/new?title=weave%3A%20green&amp;body=Just%20press%20Create.%20Your%20tile%20will%20be%20woven%20in%20automatically."><img src="assets/dye-green.svg" height="40" alt="Weave a green tile" /></a>
+  <a href="https://github.com/fahimahammed/fahimahammed/issues/new?title=weave%3A%20yellow&amp;body=Just%20press%20Create.%20Your%20tile%20will%20be%20woven%20in%20automatically."><img src="assets/dye-yellow.svg" height="40" alt="Weave a yellow tile" /></a>
+  <a href="https://github.com/fahimahammed/fahimahammed/issues/new?title=weave%3A%20purple&amp;body=Just%20press%20Create.%20Your%20tile%20will%20be%20woven%20in%20automatically."><img src="assets/dye-purple.svg" height="40" alt="Weave a purple tile" /></a>
+  <a href="https://github.com/fahimahammed/fahimahammed/issues/new?title=weave%3A%20white&amp;body=Just%20press%20Create.%20Your%20tile%20will%20be%20woven%20in%20automatically."><img src="assets/dye-white.svg" height="40" alt="Weave a white tile" /></a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/visitors-dark.svg" />
+  <img src="assets/visitors-light.svg" width="100%" alt="A rug with one tile for each visitor who added a colour" />
+</picture>
+
 ## About this design
 
 This page is inspired by [shataranji](https://en.banglapedia.org/index.php/Shataranji), the handwoven rugs of Rangpur, Bangladesh, where I'm based. The craft goes back to the Mughal period, and in 2021 it was registered as a [Geographical Indication of Bangladesh](https://www.wipo.int/web/ip-advantage/w/stories/rangpur-shataranji-a-geographical-indication-of-bangladesh).
