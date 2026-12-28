@@ -6,6 +6,7 @@
 import json
 import os
 import pathlib
+import random
 import urllib.request
 from datetime import date
 
@@ -266,6 +267,86 @@ def languages(theme, data):
     return document(W, top + len(ranked) * row, "Top languages by commits", body)
 
 
+def richness(count):
+    """0 for a rest day, then 1 to 5."""
+    return sum(count >= least for least in (1, 5, 10, 20, 40))
+
+
+def day_motif(day, count):
+    """A 31 x 31 thread pattern. The date picks the design, the activity decides how rich it is."""
+    pick = random.Random(f"{day.isoformat()}:{count}")
+    level, mid = richness(count), 15
+    ground, *dyes = pick.choice([
+        (INDIGO, MADDER, MUSTARD, IVORY, LEAF2), (MADDER, INDIGO, IVORY, MUSTARD, LEAF),
+        (LEAF, MADDER, IVORY, MUSTARD, INDIGO), ("#5c2a5e", MUSTARD, IVORY, "#d08bb0", INDIGO)])
+    cloth = Cloth(31, 31, ground)
+
+    def bands(reach, widths):
+        """Colour and texture for each step out from a centre."""
+        steps, last = [], None
+        while len(steps) <= reach:
+            colour = pick.choice([d for d in dyes if d != last])
+            texture = pick.choice(["plain", "plain", "steps", "teeth"]) if level > 1 else "plain"
+            steps += [(colour, last or ground, texture)] * pick.choice(widths)
+            last = colour
+        return steps[:reach + 1]
+
+    def paint(step, along):
+        colour, under, texture = step
+        gap = (texture == "steps" and along % 4 > 1) or (texture == "teeth" and along % 3 == 0)
+        return under if gap else colour
+
+    if level == 0:
+        for y in range(31):
+            for x in range(31):
+                if abs(x - mid) + abs(y - mid) in (0, 6):
+                    cloth.set(x, y, dyes[0])
+        return cloth
+    reach = [0, 6, 9, 12, 15, 15][level]
+    widths = [(3, 4), (3, 4), (2, 3), (2, 3), (1, 2, 3), (1, 2)][level]
+    centre = bands(reach, widths)
+    corner = bands([0, 0, 0, 4, 8, 11][level], widths)
+    for y in range(31):
+        for x in range(31):
+            ax, ay = abs(x - mid), abs(y - mid)
+            out, inward = ax + ay, 2 * mid - ax - ay
+            if out <= reach:
+                cloth.set(x, y, paint(centre[out], abs(ax - ay)))
+            elif level >= 3 and inward < len(corner):
+                cloth.set(x, y, paint(corner[inward], abs(ax - ay)))
+            elif level >= 2 and out == reach + 2 and ax % 2 == 0:
+                cloth.set(x, y, dyes[1])
+    return cloth
+
+
+def motif(theme, data):
+    days = [d for w in data["weeks"] for d in w["contributionDays"]]
+    days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for d in days]
+    *before, (day, count) = days[-8:-1]      # today isn't over, so the newest full day leads
+
+    def amount(n):
+        return "Rest day" if n == 0 else f"{n:,} contribution" + ("" if n == 1 else "s")
+
+    frame = Cloth(37, 37, MADDER)
+    frame.box(1, 1, 35, 35, IVORY)
+    frame.box(2, 2, 33, 33, MADDER)
+    big = 37 * 8
+    body = (fringe(0, big, theme["warp"]).replace(f"M{W - FRINGE} ", f"M{FRINGE + big} ")
+            + frame.svg(8, FRINGE) + day_motif(day, count).svg(8, FRINGE + 24, 24)
+            + f'<rect x="{FRINGE}" width="{big}" height="{big}" fill="url(#weave)"/>')
+    left = FRINGE + big + 56
+    body += text(left, 40, f"{day:%A}, {day:%B} {day.day}", 34, theme["ink"], 700)
+    body += text(left, 74, amount(count), 23, theme["muted"])
+    pitch = (W - FRINGE - left - 124) / 5
+    for i, (past, n) in enumerate(before):
+        x = round(left + i * pitch)
+        body += f'<g transform="translate({x} 112)">{day_motif(past, n).svg(4)}'
+        body += '<rect width="124" height="124" fill="url(#weave)"/></g>'
+        body += text(x, 264, f"{past:%a}, {past:%b} {past.day}", 19, theme["ink"], 600)
+        body += text(x, 288, "Rest day" if n == 0 else f"{n:,}", 19, theme["muted"])
+    return document(W, big, "Motif of the day", body)
+
+
 STACK = [
     ("Languages, frontend and AI", MADDER, MADDER2, [
         ("typescript", "TypeScript"), ("javascript", "JavaScript"), ("python", "Python"),
@@ -398,6 +479,7 @@ def main():
     for name, theme in THEMES.items():
         (OUT / f"header-{name}.svg").write_text(header(theme))
         (OUT / f"year-{name}.svg").write_text(year(theme, data))
+        (OUT / f"motif-{name}.svg").write_text(motif(theme, data))
         (OUT / f"languages-{name}.svg").write_text(languages(theme, data))
         (OUT / f"stack-{name}.svg").write_text(stack(theme))
     for label, name, w in [("Portfolio", "googlechrome", 168), ("LinkedIn", "linkedin", 164),
