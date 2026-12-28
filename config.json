@@ -1,0 +1,15 @@
+{
+  "name": "Your Name",
+  "role": "Backend Developer",
+  "about": "",
+  "links": {
+    "Portfolio": "",
+    "LinkedIn": "",
+    "Email": ""
+  },
+  "stack": {
+    "Frontend": ["TypeScript", "React", "Next.js", "Tailwind"],
+    "Backend": ["Node.js", "Express", "PostgreSQL", "Redis"],
+    "Tools": ["Docker", "Git", "GitHub", "VS Code"]
+  }
+}

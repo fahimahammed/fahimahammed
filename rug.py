@@ -5,7 +5,7 @@
     rug.py --sign     only add visitors who opened a "weave: <colour>" issue
     rug.py --reply    after the push, answer and close those issues
 
-Settings come from the environment; action.yml fills them in.
+Settings come from config.json. Options given to the action win over it.
 """
 import hashlib
 import html
@@ -27,7 +27,8 @@ OUT = ROOT / "rug"
 STORE = OUT / "visitors.json"
 REPLIES = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "weave-replies.json"
 BUNDLED = json.loads((pathlib.Path(__file__).resolve().parent / "icons.json").read_text())
-SECTIONS = ["header", "stack", "activity", "motif", "languages", "visitors"]
+GUIDE = "<!-- shataranji-guide -->"
+SECTIONS = ["header", "about", "stack", "activity", "motif", "languages", "visitors"]
 
 # Dyes
 INDIGO, INDIGO2 = "#1f2c63", "#293a7d"
@@ -213,7 +214,8 @@ ALIASES = {"css": "css3", "html": "html5", "aws": "amazonaws", "kafka": "apachek
            "vscode": "visualstudiocode", "nodejs": "nodedotjs", "node": "nodedotjs", "nextjs": "nextdotjs",
            "vue": "vuedotjs", "vuejs": "vuedotjs", "nuxt": "nuxtdotjs", "golang": "go", "postgres": "postgresql",
            "k8s": "kubernetes", "azure": "microsoftazure", "gcp": "googlecloud", "java": "openjdk", "rails": "rubyonrails", "materialui": "mui", "expressjs": "express",
-           "threejs": "threedotjs", "socketio": "socketdotio"}
+           "threejs": "threedotjs", "portfolio": "googlechrome", "website": "googlechrome",
+           "blog": "googlechrome", "email": "gmail", "twitter": "x", "socketio": "socketdotio"}
 
 
 def icon(tool, x, y, size, fill):
@@ -240,7 +242,7 @@ def icon(tool, x, y, size, fill):
         return f'<path transform="translate({x:g} {y:g}) scale({size / 24:g})" fill="{fill}" d="{BUNDLED[slug]}"/>'
     words = re.findall(r"\w+", tool) or ["?"]
     initials = "".join(w[0] for w in words[:2]) if len(words) > 1 else words[0][:2]
-    return text(x + size / 2, y + size * .78, html.escape(initials), 38, fill, 700, "middle")
+    return text(x + size / 2, y + size * .78, html.escape(initials), round(size * .8), fill, 700, "middle")
 
 
 def border(cloth, top):
@@ -543,6 +545,19 @@ def stack(theme, groups):
     return document(W, y0 - 28, "Tech stack", body)
 
 
+def button(label):
+    # Wide enough for the label, in whole threads.
+    w, h = max(120, (100 + round(len(label) * 8.8)) // 4 * 4), 48
+    cloth = Cloth(w // 4, h // 4, INDIGO)
+    for x in (0, cloth.cols - 2):
+        cloth.box(x, 0, 2, cloth.rows, MADDER)
+    cloth.box(2, 0, 1, cloth.rows, MUSTARD)
+    cloth.box(cloth.cols - 3, 0, 1, cloth.rows, MUSTARD)
+    body = (cloth.svg(4) + f'<rect width="{w}" height="{h}" fill="url(#weave)"/>'
+            + icon(label, 32, 14, 20, IVORY) + text(64, 30, html.escape(label), 17, IVORY, 600))
+    return document(w, h, html.escape(label), body)
+
+
 def graphql(query, **variables):
     request = urllib.request.Request(
         "https://api.github.com/graphql",
@@ -742,8 +757,16 @@ def picture(name, alt):
             f'  <img src="rug/{name}-light.svg" width="100%" alt="{html.escape(alt)}" />\n</picture>')
 
 
+def link_file(label):
+    return "link-" + (re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-") or "site") + ".svg"
+
+
 def blocks(settings):
     """The README markdown for each section."""
+    links = "\n".join(f'  <a href="{html.escape(url)}"><img src="rug/{link_file(label)}" height="34" '
+                      f'alt="{html.escape(label)}" /></a>' for label, url in settings["links"])
+    about = [settings["about"]] if settings["about"] else []
+    about += [f"<p>\n{links}\n</p>"] if links else []
     dyes = "\n".join(
         f'  <a href="https://github.com/{REPO}/issues/new?title=weave%3A%20{dye}&amp;body=Just%20press%20Create.%20'
         f'Your%20tile%20will%20be%20woven%20in%20automatically."><img src="rug/dye-{dye}.svg" height="40" '
@@ -752,6 +775,7 @@ def blocks(settings):
     return {
         "header": picture("header", f"{settings['name']}, {settings['role']}, woven into a rug"
                           if settings["role"] else f"{settings['name']}, woven into a rug"),
+        "about": "\n\n".join(about),
         "stack": "## Tech stack\n\n" + picture("stack", tools),
         "activity": "## GitHub activity\n\n" + picture(
             "year", "Contribution calendar for the past year, with total contributions, streaks and stars"),
@@ -770,6 +794,8 @@ def update_readme(content, chosen):
     """Refresh each section between its own markers and leave everything else in the README alone."""
     path = ROOT / "README.md"
     readme = path.read_text() if path.exists() else ""
+    if GUIDE in readme:         # a fresh clone still has the template's own guide
+        readme = ""
     for name in SECTIONS:
         start, end = f"<!-- rug:{name} -->", f"<!-- /rug:{name} -->"
         block = f"{start}\n{content[name]}\n{end}" if name in chosen else ""
@@ -783,25 +809,79 @@ def update_readme(content, chosen):
     path.write_text(readme)
 
 
-def read_settings():
-    def lines(key):
-        return [line.strip() for line in os.environ.get(key, "").splitlines() if line.strip()]
+def fail(message):
+    print(f"::error::{message}")
+    raise SystemExit(1)
 
+
+def read_config():
+    path = ROOT / "config.json"
+    if not path.exists():
+        return {}
+    try:
+        config = json.loads(path.read_text())
+    except json.JSONDecodeError as error:
+        fail(f"config.json has a typo near line {error.lineno}: {error.msg}. Look for a missing or extra comma or quote.")
+    if not isinstance(config, dict):
+        fail("config.json must start with { and end with }.")
+    unknown = set(config) - {"name", "role", "about", "links", "stack", "sections"}
+    if unknown:
+        print(f"::warning::config.json has options that do nothing: {', '.join(sorted(unknown))}")
+    return config
+
+
+def read_stack(config):
+    lines = [line.strip() for line in os.environ.get("RUG_STACK", "").splitlines() if line.strip()]
+    if not lines:
+        stack = config.get("stack") or {}
+        if not isinstance(stack, dict) or not all(isinstance(tools, list) for tools in stack.values()):
+            fail('In config.json, write "stack" as { "Group name": ["Tool", "Tool"] }.')
+        return [(label, [str(t) for t in tools]) for label, tools in stack.items() if tools]
     groups = []
-    for line in lines("RUG_STACK"):
+    for line in lines:
         label, colon, tools = line.partition(":")
         names = [t.strip() for t in tools.split(",") if t.strip()]
         if not colon or not names:
-            raise SystemExit(f"::error::Write each stack line as 'Group name: Tool, Tool'. This one isn't: {line}")
+            fail(f"Write each stack line as 'Group name: Tool, Tool'. This one isn't: {line}")
         groups.append((label.strip(), names))
-    chosen = [s.lower() for s in re.split(r"[\s,]+", os.environ.get("RUG_SECTIONS", "")) if s] or list(SECTIONS)
+    return groups
+
+
+def read_links(config):
+    links = []
+    for label, url in (config.get("links") or {}).items():
+        url = str(url).strip()
+        if not url:
+            continue
+        if re.fullmatch(r"[^\s@/:]+@[^\s@/]+", url):
+            url = f"mailto:{url}"
+        elif not re.match(r"(https?://|mailto:)", url):
+            url = f"https://{url}"
+        links.append((label, url))
+    return links
+
+
+def read_settings():
+    config = read_config()
+
+    def option(key):
+        return os.environ.get(f"RUG_{key.upper()}", "").strip() or str(config.get(key) or "").strip()
+
+    about = config.get("about") or ""
+    settings = {"name": option("name"), "role": option("role"), "stack": read_stack(config), "links": read_links(config),
+                "about": "\n".join(about) if isinstance(about, list) else str(about).strip()}
+    if settings["name"] == "Your Name":         # left as it came, so use the name on GitHub
+        settings["name"] = ""
+    chosen = os.environ.get("RUG_SECTIONS", "").strip() or config.get("sections") or SECTIONS
+    if isinstance(chosen, str):
+        chosen = [s for s in re.split(r"[\s,]+", chosen) if s]
+    chosen = [str(s).lower() for s in chosen]
     unknown = [s for s in chosen if s not in SECTIONS]
     if unknown:
-        raise SystemExit(f"::error::Unknown section {', '.join(unknown)}. Choose from: {', '.join(SECTIONS)}")
-    if not groups and "stack" in chosen:
-        chosen.remove("stack")
-    return {"name": os.environ.get("RUG_NAME", "").strip(), "role": os.environ.get("RUG_ROLE", "").strip(),
-            "stack": groups, "sections": chosen}
+        fail(f"Unknown section {', '.join(unknown)}. Choose from: {', '.join(SECTIONS)}")
+    empty = {"stack": not settings["stack"], "about": not (settings["about"] or settings["links"])}
+    settings["sections"] = [s for s in chosen if not empty.get(s)]
+    return settings
 
 
 def main():
@@ -839,6 +919,9 @@ def main():
         if section in settings["sections"]:
             for name, theme in THEMES.items():
                 (OUT / f"{filename}-{name}.svg").write_text(draw_section(theme))
+    if "about" in settings["sections"]:
+        for label, _ in settings["links"]:
+            (OUT / link_file(label)).write_text(button(label))
     update_readme(blocks(settings), settings["sections"])
 
 

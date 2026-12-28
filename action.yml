@@ -7,7 +7,7 @@ branding:
 
 inputs:
   name:
-    description: Name to weave into the header, in Latin letters. Defaults to the name on your GitHub profile.
+    description: Name to weave into the header, in Latin letters. Defaults to config.json, then your GitHub profile.
     default: ""
   role:
     description: A short line under your name, such as Backend Developer.
@@ -16,7 +16,7 @@ inputs:
     description: "One group per line, written as 'Group name: Tool, Tool, Tool'. Leave empty for no tech stack."
     default: ""
   sections:
-    description: "Sections to show: header, stack, activity, motif, languages, visitors. Defaults to all of them."
+    description: "Sections to show: header, about, stack, activity, motif, languages, visitors. Defaults to all of them."
     default: ""
   token:
     description: Token used to read your public activity and answer visitors.
