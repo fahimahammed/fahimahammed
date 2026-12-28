@@ -1,0 +1,53 @@
+name: Shataranji profile
+description: Weaves your GitHub profile into shataranji, the handwoven rugs of Rangpur, Bangladesh.
+author: Fahim Ahammed Firoz
+branding:
+  icon: grid
+  color: red
+
+inputs:
+  name:
+    description: Name to weave into the header, in Latin letters. Defaults to the name on your GitHub profile.
+    default: ""
+  role:
+    description: A short line under your name, such as Backend Developer.
+    default: ""
+  stack:
+    description: "One group per line, written as 'Group name: Tool, Tool, Tool'. Leave empty for no tech stack."
+    default: ""
+  sections:
+    description: "Sections to show: header, stack, activity, motif, languages, visitors. Defaults to all of them."
+    default: ""
+  token:
+    description: Token used to read your public activity and answer visitors.
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Weave
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        RUG_NAME: ${{ inputs.name }}
+        RUG_ROLE: ${{ inputs.role }}
+        RUG_STACK: ${{ inputs.stack }}
+        RUG_SECTIONS: ${{ inputs.sections }}
+        RUG_MODE: ${{ github.event_name == 'issues' && '--sign' || '' }}
+      run: python3 "$GITHUB_ACTION_PATH/rug.py" $RUG_MODE
+    - name: Save
+      shell: bash
+      run: |
+        git add rug
+        [ -f README.md ] && git add README.md
+        git diff --cached --quiet && exit 0
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "chore: update profile rug"
+        git pull --rebase
+        git push
+    - name: Reply to visitors
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+      run: python3 "$GITHUB_ACTION_PATH/rug.py" --reply
