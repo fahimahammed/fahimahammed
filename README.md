@@ -9,8 +9,8 @@
 
 I'm a forward deployed engineer (FDE) with 4+ years of experience. I work with clients to understand what they need, then design, build and ship it.
 
-- **Web Developer L2** at [Programming Hero](https://www.programming-hero.com/) and Codinism
-- **Senior Mentor** for Programming Hero's Next Level Web Development course
+- **Web Developer L2** at [Programming Hero](https://www.programming-hero.com/) and [Codinism Inc](https://codinism.com/)
+- **Senior Mentor** for Programming Hero's [Next Level Web Development](https://next.programming-hero.com/) course
 
 I keep systems simple until scale justifies the complexity.
 
