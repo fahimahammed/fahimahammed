@@ -18,6 +18,9 @@ inputs:
   sections:
     description: "Sections to show: header, about, stack, activity, motif, languages, visitors. Defaults to all of them."
     default: ""
+  timezone:
+    description: Your timezone, such as Asia/Dhaka. It decides which day the motif shows as today. Defaults to config.json, then UTC.
+    default: ""
   token:
     description: Token used to read your public activity and answer visitors.
     default: ${{ github.token }}
@@ -33,6 +36,7 @@ runs:
         RUG_ROLE: ${{ inputs.role }}
         RUG_STACK: ${{ inputs.stack }}
         RUG_SECTIONS: ${{ inputs.sections }}
+        RUG_TIMEZONE: ${{ inputs.timezone }}
         RUG_MODE: ${{ github.event_name == 'issues' && '--sign' || '' }}
       run: python3 "$GITHUB_ACTION_PATH/rug.py" $RUG_MODE
     - name: Save

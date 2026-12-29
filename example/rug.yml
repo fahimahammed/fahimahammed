@@ -2,7 +2,7 @@ name: Profile rug
 
 on:
   schedule:
-    - cron: "23 0 * * *"      # every night
+    - cron: "5 0,12 * * *"    # 12 AM and 12 PM, in UTC
   workflow_dispatch:          # the "Run workflow" button
   issues:
     types: [opened]           # a visitor signs the rug
@@ -23,9 +23,10 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - uses: fahimahammed/fahimahammed@template
         with:
-          # Change these three
+          # Change these four
           name: Your Name
           role: Backend Developer
+          timezone: UTC
           stack: |
             Frontend: TypeScript, React, Next.js, Tailwind
             Backend: Node.js, Express, PostgreSQL, Redis

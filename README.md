@@ -6,7 +6,7 @@
   <img src="preview/header-light.svg" width="100%" alt="A woven rug that reads Your Name, Backend Developer" />
 </picture>
 
-Turn your GitHub profile into shataranji, the handwoven rugs of Rangpur, Bangladesh. Clone it, fill in one file, and push. GitHub draws the rest and updates it every night.
+Turn your GitHub profile into shataranji, the handwoven rugs of Rangpur, Bangladesh. Clone it, fill in one file, and push. GitHub draws the rest and updates it twice a day.
 
 See it live on [@fahimahammed](https://github.com/fahimahammed).
 
@@ -28,6 +28,7 @@ cd USERNAME
   "name": "Your Name",
   "role": "Designation",
   "about": "I build fast, reliable APIs for small businesses.",
+  "timezone": "Asia/Dhaka",
   "links": {
     "Portfolio": "https://example.com",
     "LinkedIn": "https://www.linkedin.com/in/USERNAME",
@@ -64,6 +65,7 @@ Leave out anything you don't want.
 | `name` | Your name in Latin letters. Without it, the name on your GitHub profile is used. |
 | `role` | A short line under your name. |
 | `about` | A few words about you. Markdown works. |
+| `timezone` | Your timezone, such as `Asia/Dhaka`. It decides which day the motif shows as today. Without it, UTC is used. |
 | `links` | A button for each link. Empty ones are skipped. |
 | `stack` | Your tools in groups. Three groups fit side by side. |
 | `sections` | Only the sections you want, such as `["header", "stack", "motif"]`. |
@@ -78,7 +80,7 @@ Logos come from [Simple Icons](https://simpleicons.org). A tool without a logo s
 | `about` | Your introduction and link buttons |
 | `stack` | Your tools as tiles, coloured by group |
 | `activity` | Your year on GitHub, streaks, total contributions and stars |
-| `motif` | A new pattern every day, richer on busier days |
+| `motif` | Today's pattern, richer on busier days, with the six days before it |
 | `languages` | Your top languages by commit, from public repos |
 | `visitors` | A rug that visitors sign with their own tile |
 
@@ -99,14 +101,14 @@ Logos come from [Simple Icons](https://simpleicons.org). A tool without a logo s
 
 ## Already have a profile README?
 
-Keep it, and add the rugs around what you wrote. There is nothing to clone. In your profile repo, choose **Add file**, then **Create new file**. Name it `.github/workflows/rug.yml`, paste this in, and change the name, role and stack:
+Keep it, and add the rugs around what you wrote. There is nothing to clone. In your profile repo, choose **Add file**, then **Create new file**. Name it `.github/workflows/rug.yml`, paste this in, and change the name, role, timezone and stack:
 
 ```yaml
 name: Profile rug
 
 on:
   schedule:
-    - cron: "23 0 * * *"      # every night
+    - cron: "5 0,12 * * *"    # 12 AM and 12 PM, in UTC
   workflow_dispatch:          # the "Run workflow" button
   issues:
     types: [opened]           # a visitor signs the rug
@@ -127,9 +129,10 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - uses: fahimahammed/fahimahammed@template
         with:
-          # Change these three
+          # Change these four
           name: Your Name
           role: Backend Developer
+          timezone: UTC
           stack: |
             Frontend: TypeScript, React, Next.js, Tailwind
             Backend: Node.js, Express, PostgreSQL, Redis
@@ -141,6 +144,7 @@ Commit it, open the **Actions** tab, choose **Profile rug** and press **Run work
 ## Good to know
 
 - **Add your own text** to the README anywhere outside the `<!-- rug:... -->` markers. You can also move a whole block, markers included, to change the order.
+- **Update at your own midnight and noon** by changing the `cron` line in `.github/workflows/rug.yml`, which is always in UTC. For Dhaka (UTC+6), use `5 6,18 * * *`. Runs can start a little late.
 - **Remove a visitor** by deleting their entry in `rug/visitors.json`. The tile goes away on the next run.
 - **Visitors sign by opening an issue**, so you may get a notification for each one. Use `sections` without `visitors` if you don't want that.
 - **If a run fails**, open it in the **Actions** tab. The error says what to fix, such as a missing comma in `config.json`.

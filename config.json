@@ -2,6 +2,7 @@
   "name": "Your Name",
   "role": "Backend Developer",
   "about": "",
+  "timezone": "UTC",
   "links": {
     "Portfolio": "",
     "LinkedIn": "",

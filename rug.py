@@ -18,7 +18,8 @@ import sys
 import unicodedata
 import urllib.error
 import urllib.request
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 REPO = os.environ["GITHUB_REPOSITORY"]
 LOGIN = REPO.split("/")[0]
@@ -476,7 +477,7 @@ def day_motif(day, count):
 def motif(theme, data):
     days = [d for w in data["weeks"] for d in w["contributionDays"]]
     days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for d in days]
-    *before, (day, count) = days[-8:-1]      # today isn't over, so the newest full day leads
+    *before, (day, count) = days[-7:]        # today leads, counted so far
 
     def amount(n):
         return "Rest day" if n == 0 else f"{n:,} contribution" + ("" if n == 1 else "s")
@@ -490,7 +491,7 @@ def motif(theme, data):
             + f'<rect x="{FRINGE}" width="{big}" height="{big}" fill="url(#weave)"/>')
     left = FRINGE + big + 56
     body += text(left, 40, f"{day:%A}, {day:%B} {day.day}", 34, theme["ink"], 700)
-    body += text(left, 74, amount(count), 23, theme["muted"])
+    body += text(left, 74, f"{amount(count)} so far" if count else "No contributions yet", 23, theme["muted"])
     pitch = (W - FRINGE - left - 124) / 5
     for i, (past, n) in enumerate(before):
         x = round(left + i * pitch)
@@ -583,12 +584,13 @@ def find_streaks(days, today):
     return run, longest
 
 
-def fetch():
-    user = graphql("""query($login:String!){user(login:$login){createdAt name
-      contributionsCollection{contributionYears contributionCalendar{totalContributions
-        weeks{contributionDays{date weekday contributionCount}}}}}}""")
+def fetch(zone):
+    # GitHub ends the calendar on the UTC date, which can be a day off from the owner's.
+    today = datetime.now(zone).date()
+    user = graphql("""query($login:String!,$to:DateTime!){user(login:$login){createdAt name
+      contributionsCollection(to:$to){contributionYears contributionCalendar{totalContributions
+        weeks{contributionDays{date weekday contributionCount}}}}}}""", to=f"{today}T23:59:59Z")
     recent = user["contributionsCollection"]["contributionCalendar"]
-    today = date.fromisoformat(recent["weeks"][-1]["contributionDays"][-1]["date"])
 
     days, by_language = {}, {}
     for y in user["contributionsCollection"]["contributionYears"]:
@@ -781,7 +783,7 @@ def blocks(settings):
             "year", "Contribution calendar for the past year, with total contributions, streaks and stars"),
         "motif": "### Motif of the day\n\nA new pattern is drawn every day from my GitHub activity. "
                  "The busier the day, the richer the pattern.\n\n"
-                 + picture("motif", "A woven pattern drawn from the latest full day of GitHub activity"),
+                 + picture("motif", "A woven pattern drawn from today's GitHub activity so far"),
         "languages": "### Top languages by commit\n\n" + picture(
             "languages", "Bar chart of my top languages by number of commits"),
         "visitors": "## Sign my rug\n\nVisiting? Leave your mark! Choose a colour below, then press **Create** on the "
@@ -824,7 +826,7 @@ def read_config():
         fail(f"config.json has a typo near line {error.lineno}: {error.msg}. Look for a missing or extra comma or quote.")
     if not isinstance(config, dict):
         fail("config.json must start with { and end with }.")
-    unknown = set(config) - {"name", "role", "about", "links", "stack", "sections"}
+    unknown = set(config) - {"name", "role", "about", "links", "stack", "sections", "timezone"}
     if unknown:
         print(f"::warning::config.json has options that do nothing: {', '.join(sorted(unknown))}")
     return config
@@ -861,6 +863,13 @@ def read_links(config):
     return links
 
 
+def read_zone(name):
+    try:
+        return ZoneInfo(name or "UTC")
+    except (KeyError, ValueError, OSError):
+        fail(f"Unknown timezone {name}. Write it like Asia/Dhaka or Europe/London.")
+
+
 def read_settings():
     config = read_config()
 
@@ -869,6 +878,7 @@ def read_settings():
 
     about = config.get("about") or ""
     settings = {"name": option("name"), "role": option("role"), "stack": read_stack(config), "links": read_links(config),
+                "zone": read_zone(option("timezone")),
                 "about": "\n".join(about) if isinstance(about, list) else str(about).strip()}
     if settings["name"] == "Your Name":         # left as it came, so use the name on GitHub
         settings["name"] = ""
@@ -894,7 +904,7 @@ def main():
 
     settings = read_settings()
     signing = "--sign" in sys.argv
-    data = None if signing else fetch()         # fail before touching any file
+    data = None if signing else fetch(settings["zone"])         # fail before touching any file
     OUT.mkdir(exist_ok=True)
 
     if "visitors" in settings["sections"]:

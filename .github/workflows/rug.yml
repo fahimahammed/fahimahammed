@@ -4,7 +4,7 @@ on:
   push:
     paths: [config.json]      # you changed your details
   schedule:
-    - cron: "23 0 * * *"      # every night
+    - cron: "5 0,12 * * *"    # 12 AM and 12 PM, in UTC
   workflow_dispatch:          # the "Run workflow" button
   issues:
     types: [opened]           # a visitor signs the rug
