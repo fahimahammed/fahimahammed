@@ -8,9 +8,11 @@ import os
 import pathlib
 import random
 import urllib.request
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 LOGIN = "fahimahammed"
+ZONE = ZoneInfo("Asia/Dhaka")     # decides which day is today
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 ICONS = json.loads((ROOT / "scripts/icons.json").read_text())
@@ -322,7 +324,7 @@ def day_motif(day, count):
 def motif(theme, data):
     days = [d for w in data["weeks"] for d in w["contributionDays"]]
     days = [(date.fromisoformat(d["date"]), d["contributionCount"]) for d in days]
-    *before, (day, count) = days[-8:-1]      # today isn't over, so the newest full day leads
+    *before, (day, count) = days[-7:]        # today leads, counted so far
 
     def amount(n):
         return "Rest day" if n == 0 else f"{n:,} contribution" + ("" if n == 1 else "s")
@@ -336,7 +338,7 @@ def motif(theme, data):
             + f'<rect x="{FRINGE}" width="{big}" height="{big}" fill="url(#weave)"/>')
     left = FRINGE + big + 56
     body += text(left, 40, f"{day:%A}, {day:%B} {day.day}", 34, theme["ink"], 700)
-    body += text(left, 74, amount(count), 23, theme["muted"])
+    body += text(left, 74, f"{amount(count)} so far" if count else "No contributions yet", 23, theme["muted"])
     pitch = (W - FRINGE - left - 124) / 5
     for i, (past, n) in enumerate(before):
         x = round(left + i * pitch)
@@ -435,11 +437,12 @@ def find_streaks(days, today):
 
 
 def fetch():
-    user = graphql("""query($login:String!){user(login:$login){createdAt
-      contributionsCollection{contributionYears contributionCalendar{totalContributions
-        weeks{contributionDays{date weekday contributionCount}}}}}}""")
+    # GitHub ends the calendar on the UTC date, which is still yesterday at midnight in Dhaka.
+    today = datetime.now(ZONE).date()
+    user = graphql("""query($login:String!,$to:DateTime!){user(login:$login){createdAt
+      contributionsCollection(to:$to){contributionYears contributionCalendar{totalContributions
+        weeks{contributionDays{date weekday contributionCount}}}}}}""", to=f"{today}T23:59:59Z")
     recent = user["contributionsCollection"]["contributionCalendar"]
-    today = date.fromisoformat(recent["weeks"][-1]["contributionDays"][-1]["date"])
 
     days, by_language = {}, {}
     for y in user["contributionsCollection"]["contributionYears"]:

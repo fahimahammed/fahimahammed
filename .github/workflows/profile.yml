@@ -2,13 +2,14 @@ name: Update profile rug
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    # 12 AM and 12 PM in Dhaka (UTC+6). Five minutes late, because GitHub is busiest on the hour.
+    - cron: "5 6,18 * * *"
   workflow_dispatch:
   issues:
     types: [opened]
 
 permissions:
-  contents: write
+  contents: read      # pushes use GH_TOKEN instead
   issues: write
 
 jobs:
@@ -20,10 +21,12 @@ jobs:
       group: profile-rug
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TZ: Asia/Dhaka      # dates the commits
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+          token: ${{ secrets.GH_TOKEN }}     # personal token, so the push is made by the profile owner
       - name: Weave in visitors
         run: python3 scripts/weave.py
       - name: Refresh GitHub activity
@@ -33,8 +36,8 @@ jobs:
         run: |
           git add assets scripts/visitors.json
           git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "fahimahammed"
+          git config user.email "68865444+fahimahammed@users.noreply.github.com"
           git commit -m "chore: update profile rug"
           git push
       - name: Reply to visitors

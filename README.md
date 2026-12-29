@@ -36,11 +36,11 @@ I keep systems simple until scale justifies the complexity.
 
 ### Motif of the day
 
-A new pattern is drawn every day from my GitHub activity. The busier the day, the richer the pattern.
+A new pattern is drawn every day from my GitHub activity, and refreshed at 12 AM and 12 PM Dhaka time. The busier the day, the richer the pattern.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/motif-dark.svg" />
-  <img src="assets/motif-light.svg" width="100%" alt="A woven pattern drawn from the latest full day of GitHub activity, beside the patterns of the six days before it" />
+  <img src="assets/motif-light.svg" width="100%" alt="A woven pattern drawn from today's GitHub activity so far, beside the patterns of the six days before it" />
 </picture>
 
 ### Top languages by commit
@@ -71,3 +71,4 @@ Visiting? Leave your mark! Choose a colour below, then press **Create** on the n
 ### About this design
 
 *This page is inspired by [shataranji](https://en.banglapedia.org/index.php/Shataranji), the handwoven rugs of Rangpur, Bangladesh, where I'm based. The craft goes back to the Mughal period, and in 2021 it was registered as a [Geographical Indication of Bangladesh](https://www.wipo.int/web/ip-advantage/w/stories/rangpur-shataranji-a-geographical-indication-of-bangladesh).*
+
