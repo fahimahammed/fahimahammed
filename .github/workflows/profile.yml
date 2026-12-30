@@ -2,9 +2,9 @@ name: Update profile rug
 
 on:
   schedule:
-    # Dhaka is UTC+6. Five minutes late, because GitHub is busiest on the hour.
-    - cron: "5 6,18 * * *"      # 12 AM and 12 PM: everything except the motif of the day
-    - cron: "5 0,12 * * *"      # 6 AM and 6 PM: only the motif (the build step matches this exact text)
+    # GitHub often starts scheduled runs hours late, or drops them. So try every hour,
+    # and redraw only once per 6-hour window (from 12 AM, 6 AM, 12 PM and 6 PM Dhaka time).
+    - cron: "17 * * * *"
   workflow_dispatch:
   issues:
     types: [opened]
@@ -28,21 +28,32 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           token: ${{ secrets.GH_TOKEN }}     # personal token, so the push is made by the profile owner
+          fetch-depth: 50     # enough to find the last refresh commit
       - name: Weave in visitors
         run: python3 scripts/weave.py
-      - name: Refresh GitHub activity
+      - name: Is a redraw due?
+        id: due
         if: github.event_name != 'issues'
-        env:
-          # A manual run has no schedule, and refreshes everything.
-          PART: ${{ github.event.schedule == '5 0,12 * * *' && 'motif' || github.event.schedule && 'rest' || 'all' }}
-        run: python3 scripts/build.py "$PART"
+        run: |
+          # Dhaka is 6 hours ahead, so its windows start at multiples of 6 hours UTC too.
+          window=$(( $(date +%s) / 21600 * 21600 ))
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -n "$(git log --since="@$window" --grep='^chore: refresh profile rug' --format=%h)" ]; then
+            echo "Already redrawn in this window."
+          else
+            echo "redraw=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh GitHub activity
+        if: steps.due.outputs.redraw
+        run: python3 scripts/build.py all
       - name: Commit if anything changed
+        env:
+          VERB: ${{ steps.due.outputs.redraw && 'refresh' || 'update' }}
         run: |
           git add assets scripts/visitors.json
           git diff --cached --quiet && exit 0
           git config user.name "fahimahammed"
           git config user.email "68865444+fahimahammed@users.noreply.github.com"
-          git commit -m "chore: update profile rug"
+          git commit -m "chore: $VERB profile rug"
           git push
       - name: Reply to visitors
         run: python3 scripts/weave.py --reply
