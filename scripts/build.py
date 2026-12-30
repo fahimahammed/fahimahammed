@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Draws the woven SVGs used in README.md. Standard library only.
 
-    GITHUB_TOKEN=$(gh auth token) python3 scripts/build.py
+    GITHUB_TOKEN=$(gh auth token) python3 scripts/build.py [all|motif|rest]
+
+"motif" draws only the motif of the day, "rest" draws everything else.
 """
 import json
 import os
 import pathlib
 import random
+import sys
 import urllib.request
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
@@ -477,12 +480,19 @@ def fetch():
 
 
 def main():
+    part = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if part not in ("all", "motif", "rest"):
+        raise SystemExit(f"Unknown part: {part}")
     data = fetch()      # fail before touching any file
     OUT.mkdir(exist_ok=True)
+    if part != "rest":
+        for name, theme in THEMES.items():
+            (OUT / f"motif-{name}.svg").write_text(motif(theme, data))
+    if part == "motif":
+        return
     for name, theme in THEMES.items():
         (OUT / f"header-{name}.svg").write_text(header(theme))
         (OUT / f"year-{name}.svg").write_text(year(theme, data))
-        (OUT / f"motif-{name}.svg").write_text(motif(theme, data))
         (OUT / f"languages-{name}.svg").write_text(languages(theme, data))
         (OUT / f"stack-{name}.svg").write_text(stack(theme))
     for label, name, w in [("Portfolio", "googlechrome", 168), ("LinkedIn", "linkedin", 164),

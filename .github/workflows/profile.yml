@@ -2,8 +2,9 @@ name: Update profile rug
 
 on:
   schedule:
-    # 12 AM and 12 PM in Dhaka (UTC+6). Five minutes late, because GitHub is busiest on the hour.
-    - cron: "5 6,18 * * *"
+    # Dhaka is UTC+6. Five minutes late, because GitHub is busiest on the hour.
+    - cron: "5 6,18 * * *"      # 12 AM and 12 PM: everything except the motif of the day
+    - cron: "5 0,12 * * *"      # 6 AM and 6 PM: only the motif (the build step matches this exact text)
   workflow_dispatch:
   issues:
     types: [opened]
@@ -31,7 +32,10 @@ jobs:
         run: python3 scripts/weave.py
       - name: Refresh GitHub activity
         if: github.event_name != 'issues'
-        run: python3 scripts/build.py
+        env:
+          # A manual run has no schedule, and refreshes everything.
+          PART: ${{ github.event.schedule == '5 0,12 * * *' && 'motif' || github.event.schedule && 'rest' || 'all' }}
+        run: python3 scripts/build.py "$PART"
       - name: Commit if anything changed
         run: |
           git add assets scripts/visitors.json

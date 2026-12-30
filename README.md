@@ -36,7 +36,7 @@ I keep systems simple until scale justifies the complexity.
 
 ### Motif of the day
 
-A new pattern is drawn every day from my GitHub activity, and refreshed at 12 AM and 12 PM Dhaka time. The busier the day, the richer the pattern.
+A new pattern is drawn every day from my GitHub activity, and refreshed at 6 AM and 6 PM Dhaka time. The busier the day, the richer the pattern.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/motif-dark.svg" />
