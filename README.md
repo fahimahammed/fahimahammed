@@ -72,3 +72,5 @@ Visiting? Leave your mark! Choose a colour below, then press **Create** on the n
 
 *This page is inspired by [shataranji](https://en.banglapedia.org/index.php/Shataranji), the handwoven rugs of Rangpur, Bangladesh, where I'm based. The craft goes back to the Mughal period, and in 2021 it was registered as a [Geographical Indication of Bangladesh](https://www.wipo.int/web/ip-advantage/w/stories/rangpur-shataranji-a-geographical-indication-of-bangladesh).*
 
+---
+
