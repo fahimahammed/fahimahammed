@@ -74,3 +74,8 @@ Visiting? Leave your mark! Choose a colour below, then press **Create** on the n
 
 ---
 
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/updated-dark.svg" />
+  <img src="assets/updated-light.svg" width="100%" alt="When this profile was last updated" />
+</picture>

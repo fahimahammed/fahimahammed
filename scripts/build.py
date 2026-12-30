@@ -349,10 +349,14 @@ def motif(theme, data):
         body += '<rect width="124" height="124" fill="url(#weave)"/></g>'
         body += text(x, 264, f"{past:%a}, {past:%b} {past.day}", 19, theme["ink"], 600)
         body += text(x, 288, "Rest day" if n == 0 else f"{n:,}", 19, theme["muted"])
+    return document(W, big, "Motif of the day", body)
+
+
+def updated(theme):
+    """The footer: when the profile was last redrawn."""
     now = datetime.now(ZONE)
     stamp = f"Last updated {now:%b} {now.day}, {now.year} at {now:%I:%M %p} (Dhaka time)"
-    body += text(W - FRINGE, big + 30, stamp, 19, theme["muted"], anchor="end")
-    return document(W, big + 40, "Motif of the day", body)
+    return document(W, 40, stamp, text(W / 2, 27, stamp, 20, theme["muted"], anchor="middle"))
 
 
 STACK = [
@@ -498,6 +502,7 @@ def main():
         (OUT / f"year-{name}.svg").write_text(year(theme, data))
         (OUT / f"languages-{name}.svg").write_text(languages(theme, data))
         (OUT / f"stack-{name}.svg").write_text(stack(theme))
+        (OUT / f"updated-{name}.svg").write_text(updated(theme))
     for label, name, w in [("Portfolio", "googlechrome", 168), ("LinkedIn", "linkedin", 164),
                            ("Email", "gmail", 140)]:
         (OUT / f"link-{label.lower()}.svg").write_text(button(label, name, w))
