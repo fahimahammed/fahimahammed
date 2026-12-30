@@ -349,7 +349,10 @@ def motif(theme, data):
         body += '<rect width="124" height="124" fill="url(#weave)"/></g>'
         body += text(x, 264, f"{past:%a}, {past:%b} {past.day}", 19, theme["ink"], 600)
         body += text(x, 288, "Rest day" if n == 0 else f"{n:,}", 19, theme["muted"])
-    return document(W, big, "Motif of the day", body)
+    now = datetime.now(ZONE)
+    stamp = f"Last updated {now:%b} {now.day}, {now.year} at {now:%I:%M %p} (Dhaka time)"
+    body += text(W - FRINGE, big + 30, stamp, 19, theme["muted"], anchor="end")
+    return document(W, big + 40, "Motif of the day", body)
 
 
 STACK = [
